@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CloudOps · 云仓异常处理助手</title>
+    <link rel="icon" href="/static/logo.svg" />
+    <link rel="stylesheet" href="/static/app.css" />
+    <link rel="stylesheet" href="/static/workspace.css" />
+  </head>
+  <body class="locked">
+    <section id="gate" hidden>
+      <div class="intro">
+        <div class="brand"><img src="/static/logo.svg" alt="" />Cloud<span>Ops</span></div>
+        <div class="tagline">
+          <small>云仓运营工作台</small>
+          <h1>每一票异常，都有下文。</h1>
+          <p>从发现物流异常，到跟进每张工单。</p>
+        </div>
+        <img class="art" src="/static/hub.svg" alt="云仓与运输配送网络" />
+      </div>
+      <div class="access">
+        <form id="signin">
+          <h2 id="gateTitle">欢迎回来</h2>
+          <p id="gateHint"></p>
+          <label
+            >账号<input
+              id="loginName"
+              autocomplete="username"
+              maxlength="32"
+              required
+              placeholder="输入账号"
+          /></label>
+          <label
+            >密码<span class="pwd"
+              ><input
+                id="loginPwd"
+                type="password"
+                autocomplete="current-password"
+                minlength="8"
+                maxlength="128"
+                required
+                placeholder="至少 8 位" /><button type="button" id="showPwd" title="显示密码">
+                <i data-icon="eye"></i></button></span
+          ></label>
+          <label id="repeatLabel" hidden
+            >确认密码<input
+              id="repeatPwd"
+              type="password"
+              autocomplete="new-password"
+              maxlength="128"
+              placeholder="再次输入密码"
+          /></label>
+          <div id="authError" role="alert"></div>
+          <button class="btn primary" id="loginBtn">登录</button>
+          <div class="localHint"><i data-icon="lock"></i>本机工作区 · 账号与订单保存在此电脑</div>
+        </form>
+      </div>
+    </section>
+    <header>
+      <div class="navwrap">
+        <div class="brand"><img src="/static/logo.svg" alt="" />Cloud<span>Ops</span></div>
+        <nav>
+          <button id="home" class="active" data-do="home">
+            <i data-icon="layout-dashboard"></i>异常工作台
+          </button>
+          <button id="tickets" data-do="tickets">
+            <i data-icon="clipboard-list"></i>催办工单<b id="ticketCount"></b>
+          </button>
+          <button data-do="data"><i data-icon="database"></i>数据管理</button>
+          <button id="conversation" data-do="history"><i data-icon="messages-square"></i>AI 对话</button>
+        </nav>
+        <div class="util">
+          <button id="source" data-do="data">模拟数据</button
+          ><button class="icon" data-do="help" title="使用帮助"><i data-icon="circle-help"></i></button
+          ><button class="icon" data-do="theme" title="外观设置"><i data-icon="palette"></i></button>
+          <button class="avatar" data-do="profile" title="账号与退出登录">云</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="library">
+        <button class="btn" data-do="new"><i data-icon="square-pen"></i>新对话</button>
+        <label class="search"
+          ><i data-icon="search"></i
+          ><input type="search" id="findChat" placeholder="搜索对话标题" aria-label="搜索对话标题"
+        /></label>
+        <div id="threads"></div>
+        <button class="btn" data-do="back"><i data-icon="layout-dashboard"></i>返回工作台</button>
+      </section>
+      <section class="desk">
+        <div class="titlebar">
+          <h1 id="title">异常工作台</h1>
+          <div class="warehouse">
+            <i data-icon="warehouse"></i
+            ><select id="warehouse" aria-label="选择仓库"></select
+            ><i data-icon="chevron-down"></i>
+          </div>
+          <span class="space"></span>
+          <button class="btn" data-do="import"><i data-icon="upload"></i>导入 Excel</button>
+          <button class="btn primary" data-do="export"><i data-icon="download"></i>导出 Excel</button>
+        </div>
+        <div id="metrics"></div>
+        <article class="card">
+          <div class="tablebar">
+            <div id="tabs"></div>
+            <span class="space"></span>
+            <label class="search"
+              ><i data-icon="search"></i
+              ><input
+                type="search"
+                id="search"
+                placeholder="搜索订单号 / 运单号"
+                aria-label="搜索订单号或运单号"
+            /></label>
+            <button class="btn" id="filter" data-do="filter">
+              <i data-icon="sliders-horizontal"></i>筛选
+            </button>
+          </div>
+          <div id="filters"></div>
+          <div id="selection"></div>
+          <div class="scroll">
+            <table>
+              <thead id="thead"></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <div id="pager"></div>
+        </article>
+        <div class="foot" id="stamp"></div>
+      </section>
+      <aside>
+        <div class="chathead">
+          <div class="aiicon"><i data-icon="sparkles"></i></div>
+          <b id="threadTitle">AI 云仓助手</b> <span class="space"></span>
+          <button class="icon" id="showHistory" data-do="history" title="历史对话">
+            <i data-icon="history"></i></button
+          ><button class="icon" data-do="new" title="新对话"><i data-icon="square-pen"></i></button>
+        </div>
+        <div id="chat" aria-live="polite"></div>
+        <div class="composer">
+          <form id="ask">
+            <textarea
+              id="q"
+              maxlength="600"
+              rows="2"
+              placeholder="输入问题，或粘贴客户消息…"
+              aria-label="向云仓助手提问"
+            ></textarea>
+            <div class="line">
+              <div class="mode">
+                <i data-icon="cpu"></i
+                ><select id="model" aria-label="选择识别方式"></select
+                ><i data-icon="chevron-down"></i>
+              </div>
+              <span class="space"></span
+              ><button type="submit" class="send" title="发送"><i data-icon="arrow-up"></i></button>
+            </div>
+          </form>
+          <div id="privacy"></div>
+        </div>
+      </aside>
+    </main>
+    <dialog id="modal"></dialog>
+    <div role="status" id="toast"></div>
+    <input type="file" id="upload" accept=".xlsx" hidden />
+    <input type="file" id="wallpaper" accept="image/png,image/jpeg,image/webp" hidden />
+    <script src="/static/app.js"></script>
+    <script src="/static/workspace.js"></script>
+  </body>
+</html>

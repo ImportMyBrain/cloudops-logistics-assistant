@@ -1,0 +1,47 @@
+<svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="floor" x2="0.4" y2="1"><stop stop-color="#b8e4ff"/><stop offset="1" stop-color="#678fff"/></linearGradient>
+ <linearGradient id="side" x2="1" y2=".3"><stop stop-color="#80b7ff"/><stop offset="1" stop-color="#4c78e3"/></linearGradient>
+ <linearGradient id="metal" x2="0.6" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#d4e9ff"/></linearGradient>
+ <pattern id="grid" width="76" height="40" patternUnits="userSpaceOnUse"><path d="M0 0L76 40M0 40L76 0" stroke="#cbeaff" stroke-opacity=".18"/></pattern>
+ <pattern id="slats" width="30" height="6" patternUnits="userSpaceOnUse"><rect width="30" height="6" fill="#2548a5"/><path d="M0 1H30" stroke="#345bc4" stroke-width="2"/></pattern>
+ <g id="parcel"><path fill="#e58931" d="M0 0v19l18 10V10Z"/><path fill="#ffb451" d="M18 10v19l18-10V0Z"/><path fill="#ffda83" d="M0 0l18-10L36 0 18 10Z"/><path d="M8-4l18 10v7l4-2V4L12-6Z" fill="#fff0ba"/></g>
+ <g id="tree"><ellipse rx="17" ry="8" fill="#487de6"/><path stroke="#4565c5" stroke-width="4" d="M0 0V-27"/><ellipse cy="-30" rx="13" ry="22" fill="#64cbc7"/><path d="M1-52Q24-40 8-12Q4-8 1-8Z" fill="#32a7bf"/></g>
+ <g id="bay" transform="skewY(27)"><rect width="36" height="46" fill="#658bdf"/><rect x="3" y="4" width="30" height="42" fill="url(#slats)"/><path d="M-4-2H38v6H-4Z" fill="#336be4"/><path d="M-4-2l8-4h42l-8 4Z" fill="#729cf8"/></g>
+ <g id="truck">
+  <path d="M0 5L47-18 124 20 76 45Z" fill="#2649a9" opacity=".4"/>
+  <path d="M11-2V-43L63-16V25Z" fill="url(#metal)"/><path d="M63-16l33-17V8L63 25Z" fill="#6898f4"/><path d="M11-43l33-17 52 27-33 17Z" fill="white"/>
+  <path d="M20-24l34 17" stroke="#3d72f9" stroke-width="5"/>
+  <path d="M65 25v-37L82-4l8 19v22Z" fill="#f6a842"/><path d="M65-12l32-17 18 9L82-4Z" fill="#ffdb83"/><path d="M82-4l33-16 8 17-33 18Z" fill="#203f91"/><path d="M90 15l33-18v23L90 37Z" fill="#ffd275"/>
+  <path d="M69-6l10 5 6 14-16-7Z" fill="#2957ae"/><path d="M94 24l25-13" stroke="#fff" stroke-width="4"/>
+  <ellipse cx="25" cy="5" rx="7" ry="10" fill="#1d3481"/><ellipse cx="25" cy="5" rx="3" ry="5" fill="#b3d7ff"/>
+  <ellipse cx="76" cy="31" rx="7" ry="10" fill="#1d3481"/><ellipse cx="76" cy="31" rx="3" ry="5" fill="#b3d7ff"/>
+ </g>
+ <g id="pin"><ellipse cy="5" rx="18" ry="8" stroke="white" fill="none" opacity=".55"/><path d="M0 0C-3-6-19-22-19-33a19 19 0 0 1 38 0C19-22 3-6 0 0Z" fill="#ffbd58"/><circle cy="-33" r="7.5" fill="#fff"/></g>
+</defs>
+<rect width="680" height="400" fill="url(#grid)"/>
+<path d="M0 115L124 179 384 43 624 168 484 240 660 333M180 346L45 279 87 256" fill="none" stroke="#8ce0fc" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M46 210L328 65 628 214V230L342 380 46 226Z" fill="#214cbf"/>
+<path d="M46 210L328 65 628 214 342 364Z" fill="url(#floor)"/>
+<path d="M105 208L341 330 564 214" stroke="#527be3" stroke-width="55" fill="none"/>
+<path d="M105 208L341 330 564 214" stroke="white" stroke-dasharray="13 9" stroke-width="2" fill="none" opacity=".8"/>
+<use href="#tree" x="134" y="183"/><use href="#tree" x="163" y="169"/>
+<path d="M200 174L348 255 516 173 346 100Z" fill="#4a72d7" opacity=".4"/>
+<path d="M190 85V174L352 257V167Z" fill="url(#metal)"/>
+<path d="M352 167V257L490 185V94Z" fill="url(#side)"/>
+<path d="M190 85L328 15 490 94 352 167Z" fill="white"/>
+<path d="M207 85L328 24 473 95 352 158Z" fill="#d6eaff"/>
+<path d="M207 85L328 24 473 95" fill="none" stroke="#a9ceff" stroke-width="4"/>
+<path d="M258 89l77-40m-49 54 77-40m-49 54 77-40m-49 54 77-40" stroke="#fff" stroke-width="10"/>
+<path d="M190 99L352 181 490 109" fill="none" stroke="#3768db" stroke-width="15"/>
+<path d="M352 181L490 109" stroke="#214abe" stroke-width="15"/>
+<path d="M367 198l109-57M367 217l109-57" stroke="#abd6ff" stroke-width="9" stroke-dasharray="15 4"/>
+<use href="#bay" x="204" y="135"/><use href="#bay" x="256" y="162"/><use href="#bay" x="308" y="188"/>
+<use href="#parcel" x="184" y="178"/><use href="#parcel" x="205" y="190"/><use href="#parcel" x="195" y="164"/>
+<use href="#parcel" x="404" y="226"/><use href="#parcel" x="427" y="215"/>
+<use href="#truck" transform="translate(220 258) scale(1.03)"/>
+<use href="#truck" transform="translate(566 223) scale(-.86 .86)"/>
+<use href="#tree" x="535" y="185"/><use href="#tree" x="564" y="198"/>
+<use href="#pin" x="112" y="169"/><use href="#pin" x="569" y="118"/>
+<circle cx="46" cy="279" r="5" fill="white"/>
+</svg>
